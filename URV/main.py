@@ -1,6 +1,7 @@
 # This code keeps on getting new listings from PropertyGuru.com and displays the URL of new lisitings and the respective ids in a dictionary.
 import cloudscraper
 import time
+import threading
 from bs4 import BeautifulSoup
 from extractor import *
  
@@ -18,4 +19,13 @@ while True:
     soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
     listings = GetListings(soup)
     new_ids, known_ids = NewListings(listings, known_ids)
-    print(new_ids)  # Here is where the newly listed property is displayed! 
+    threads = []
+    for i in new_ids:
+        thread = threading.Thread(
+            target=ExtractAttribute,
+            args=[new_ids[i]]
+        )
+        thread.start()
+        threads.append(thread)
+    for thread in threads:
+        thread.join()
