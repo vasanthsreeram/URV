@@ -3,7 +3,7 @@ import cloudscraper
 import time
 import threading
 from bs4 import BeautifulSoup
-from extractor import *
+from extractorpropertyguru import *
  
 
 scraper = cloudscraper.create_scraper(
