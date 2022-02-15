@@ -63,10 +63,13 @@ def ExtractAttribute(url):
         property_type = 'HDB'
     else:
         property_type = 'Condominium'
+    postal_code = soup.find_all('span', attrs={'itemprop': 'postalCode'})[0].string
     tenure = str(values[1].string)
     furnishing_level = str(values[6].string)
     floor_level = str(values[8].string)
+    top = str(values[7].string)
     listing_to_transmit = {}
+    listing_to_transmit['Status'] = 'For Sale'
     listing_to_transmit['Title'] = title[17:]
     listing_to_transmit['URL'] = url
     listing_to_transmit['Image URL'] = image_url
@@ -79,4 +82,10 @@ def ExtractAttribute(url):
     listing_to_transmit['Floor Level'] = floor_level
     listing_to_transmit['Furnishing Level'] = furnishing_level
     listing_to_transmit['PSF'] = psf
-    print(listing_to_transmit)
+    listing_to_transmit['Build Year'] = top
+    if top == 'N/A':
+        right = top
+    else:
+        right = (lambda : float(time.strftime("%Y"))<=float(top))()
+    listing_to_transmit['New Project'] = right
+    listing_to_transmit['Postal Code'] = postal_code
