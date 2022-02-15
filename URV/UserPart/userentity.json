@@ -2,9 +2,32 @@
     "UserId": "String",
     "Clients": {
         "Client Title": {
-            "Meta Data": {},
+            "Description": {},
             "Combination1": {
-                
+                "Property Type": ["Condominium", "Landed", "HDB"],
+                "New Project": true,
+                "Price": {
+                    "Minimum": null,
+                    "Maximum": 1000000
+                },
+                "Bedrooms": [1, 2, 3, 4, "5+", "Studio"],
+                "Floor Size": {
+                    "Minimum": null,
+                    "Maximum": 1000
+                },
+                "PSF": {
+                    "Minimum": null,
+                    "Maximum": 1000000
+                },
+                "Bathroom": [1, 2, 3, 4, "5+"],
+                "Tenure": ["Freehold", "103 Leasehold", "999 Leasehold", "110 Leasehold", "Unknown Tenure"],
+                "Build Year": [1999,2002],
+                "Floor Level": ["Ground", "Low", "Mid", "High", "Penthouse"],
+                "Furnishing": ["Unfurnished", "Partially Furnished", "Full Furnished"],
+                "Location": {
+                    "MRT Stations": [],
+                    "District": []
+                }
             } 
         },
         "Client Title 2": null,
