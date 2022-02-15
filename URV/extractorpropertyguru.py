@@ -50,10 +50,9 @@ def ExtractAttribute(url):
     price = soup.find_all('span',attrs={'class': 'element-label price'})[0]['content']
     image_url = soup.find_all('span', attrs={'class': 'gallery-item image'})[0].find('img')['src']
     values = soup.find_all('td', attrs={'class': 'value-block'})
-    rooms = str(soup.find_all('span', attrs={'itemprop': 'numberOfRooms'})[0].string)
+    bedrooms = str(soup.find_all('span', attrs={'itemprop': 'numberOfRooms'})[0].string)
+    bathrooms = str(soup.find_all('div', attrs={'class': 'property-info-element baths'})[0].find_all('span', attrs={'class': 'element-label'})[0].string)
     property_type = str(values[0].string)
     SQFT = str(values[2].string)
     SQFT = SQFT.split(' ')[0]
-    print(property_type, rooms, price, SQFT)
-    if property_type == "Condominium For Sale" and float(rooms)>=3 and float(price)<=1200000 and float(SQFT) >= 1250:
-        requests.get("https://api.telegram.org/bot5140427748:AAFx3EzkpicLFexOzVT2FPzIdrWXbyrrZEY/sendPhoto?chat_id=" + '378243758' + "&photo=" + image_url + "&caption=$" +str(price) +'\n'+title+'\n'+url)
+    print(bathrooms)
