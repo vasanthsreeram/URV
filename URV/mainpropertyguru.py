@@ -18,6 +18,9 @@ known_ids = GetKnown(url)
 while True:
     soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
     listings = GetListings(soup)
+    while len(listings) == 0:
+        soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
+        listings = GetListings(soup)
     new_ids, known_ids = NewListings(listings, known_ids)
     threads = []
     for i in new_ids:
