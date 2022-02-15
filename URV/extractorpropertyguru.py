@@ -14,10 +14,8 @@ url = "https://www.propertyguru.com.sg/property-for-sale?sort=date&order=desc"
 
 
 def GetListings(soup):
-    try:
-        return soup.find(id="listings-container").find_all("div", {"class": "listing-card"},{"class": "listing-card-sale"})
-    except:
-        pass
+    return soup.find(id="listings-container").find_all("div", {"class": "listing-card"},{"class": "listing-card-sale"})
+
 
 def GetKnown(url):
     global scraper
