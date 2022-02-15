@@ -63,4 +63,20 @@ def ExtractAttribute(url):
         property_type = 'HDB'
     else:
         property_type = 'Condominium'
-    
+    tenure = str(values[1].string)
+    furnishing_level = str(values[6].string)
+    floor_level = str(values[8].string)
+    listing_to_transmit = {}
+    listing_to_transmit['Title'] = title[17:]
+    listing_to_transmit['URL'] = url
+    listing_to_transmit['Image URL'] = image_url
+    listing_to_transmit['Property Type'] = property_type
+    listing_to_transmit['Price'] = price
+    listing_to_transmit['Bedrooms'] = bedrooms
+    listing_to_transmit['Bathrooms'] = bathrooms
+    listing_to_transmit['Tenure'] = tenure
+    listing_to_transmit['Floor Size'] = sqft
+    listing_to_transmit['Floor Level'] = floor_level
+    listing_to_transmit['Furnishing Level'] = furnishing_level
+    listing_to_transmit['PSF'] = psf
+    print(listing_to_transmit)
