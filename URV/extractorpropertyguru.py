@@ -52,7 +52,15 @@ def ExtractAttribute(url):
     values = soup.find_all('td', attrs={'class': 'value-block'})
     bedrooms = str(soup.find_all('span', attrs={'itemprop': 'numberOfRooms'})[0].string)
     bathrooms = str(soup.find_all('div', attrs={'class': 'property-info-element baths'})[0].find_all('span', attrs={'class': 'element-label'})[0].string)
-    property_type = str(values[0].string)
-    SQFT = str(values[2].string)
-    SQFT = SQFT.split(' ')[0]
-    print(bathrooms)
+    sqft = str(values[2].string).split(' ')[0]
+    psf = str(values[5].string)[3:-3]
+    housing = str(values[0].string)
+    property_type_extract = soup.find_all('span', attrs={'itemprop': 'name'})[1].string
+    property_type = ""
+    if "Landed House" in property_type_extract:
+        property_type = 'Landed'
+    elif "HDB Estates" in property_type_extract:
+        property_type = 'HDB'
+    else:
+        property_type = 'Condominium'
+    
