@@ -1,4 +1,5 @@
 # This code keeps on getting new listings from PropertyGuru.com and displays the URL of new lisitings and the respective ids in a dictionary.
+from os import lstat
 import cloudscraper
 import time
 import threading
@@ -18,9 +19,18 @@ known_ids = GetKnown(url)
 while True:
     soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
     listings = GetListings(soup)
-    while len(listings) == 0:
-        soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
-        listings = GetListings(soup)
+    while True: 
+        if type(listings) == list:
+            if len(listings) == 0:
+                soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
+                listings = GetListings(soup)
+            else:
+                break
+        elif listings == None:
+            soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
+            listings = GetListings(soup)
+        else:
+            break
     new_ids, known_ids = NewListings(listings, known_ids)
     threads = []
     for i in new_ids:
