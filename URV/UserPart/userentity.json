@@ -1,0 +1,15 @@
+{
+    "UserId": "String",
+    "Clients": {
+        "Client Title": {
+            "Meta Data": {},
+            "Combination1": {
+                
+            } 
+        },
+        "Client Title 2": null,
+        "Client Title 3": null,
+        "Client Title 4": null,
+        "Client Title 5": null
+    }
+}
