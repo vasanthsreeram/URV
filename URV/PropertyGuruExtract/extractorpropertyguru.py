@@ -2,7 +2,13 @@ import cloudscraper
 import time
 from bs4 import BeautifulSoup
 import requests
-global scraper
+from pymongo import MongoClient
+global scraper, uri
+
+uri = "mongodb+srv://cluster0.cvl9b.mongodb.net/myFirstDatabase?authSource=%24external&authMechanism=MONGODB-X509&retryWrites=true&w=majority"
+client = MongoClient(uri,
+                     tls=True,
+                     tlsCertificateKeyFile='name.pem')
 
 scraper = cloudscraper.create_scraper(
     browser={
@@ -11,6 +17,7 @@ scraper = cloudscraper.create_scraper(
     delay=10
 )
 url = "https://www.propertyguru.com.sg/property-for-sale?sort=date&order=desc"
+
 
 
 def GetListings(soup):
@@ -89,3 +96,4 @@ def ExtractAttribute(url):
         right = (lambda : float(time.strftime("%Y"))<=float(top))()
     listing_to_transmit['New Project'] = right
     listing_to_transmit['Postal Code'] = postal_code
+    
