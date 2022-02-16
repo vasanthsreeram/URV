@@ -1,11 +1,10 @@
 {
-    "UserId": "String",
+    "_id": "&&*(GFb",
     "Communication Method":{
-        "Telegram ID": "00000000"
+        "Telegram ID": "33838234"
     },
     "Clients": {
-        "Client Title": {
-            "Description": {},
+        "Manoj Sinha": {
             "Combination1": {
                 "Property Type": ["Condominium", "Landed", "HDB"],
                 "New Project": true,
@@ -32,10 +31,6 @@
                     "District": []
                 }
             } 
-        },
-        "Client Title 2": null,
-        "Client Title 3": null,
-        "Client Title 4": null,
-        "Client Title 5": null
+        }
     }
 }

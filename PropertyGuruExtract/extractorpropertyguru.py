@@ -6,11 +6,6 @@ from pymongo import MongoClient
 import os
 global scraper, client
 
-uri = "mongodb+srv://cluster0.cvl9b.mongodb.net/myFirstDatabase?authSource=%24external&authMechanism=MONGODB-X509&retryWrites=true&w=majority"
-print(os.getcwd())
-client = MongoClient(uri,
-                     tls=True,
-                     tlsCertificateKeyFile='name.pem')
 
 scraper = cloudscraper.create_scraper(
     browser={
@@ -91,7 +86,7 @@ def ExtractAttribute(url):
     listing_to_transmit['Floor Size'] = sqft
     listing_to_transmit['Floor Level'] = floor_level
     listing_to_transmit['Furnishing Level'] = furnishing_level
-    listing_to_transmit['PSF'] = psf
+    listing_to_transmit['PSF'] = psf[:-1]
     listing_to_transmit['Build Year'] = top
     if top == 'N/A':
         right = top
@@ -99,6 +94,4 @@ def ExtractAttribute(url):
         right = (lambda : float(time.strftime("%Y"))<=float(top))()
     listing_to_transmit['New Project'] = right
     listing_to_transmit['Postal Code'] = postal_code
-    db = client['Samples']
-    collection = client['guru']
-    collection.insert_one(listing_to_transmit)
+    
