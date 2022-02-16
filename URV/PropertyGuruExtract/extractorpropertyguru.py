@@ -3,9 +3,11 @@ import time
 from bs4 import BeautifulSoup
 import requests
 from pymongo import MongoClient
+import os
 global scraper, client
 
 uri = "mongodb+srv://cluster0.cvl9b.mongodb.net/myFirstDatabase?authSource=%24external&authMechanism=MONGODB-X509&retryWrites=true&w=majority"
+print(os.getcwd())
 client = MongoClient(uri,
                      tls=True,
                      tlsCertificateKeyFile='name.pem')
@@ -99,4 +101,4 @@ def ExtractAttribute(url):
     listing_to_transmit['Postal Code'] = postal_code
     db = client['Samples']
     collection = client['guru']
-    
+    collection.insert_one(listing_to_transmit)
