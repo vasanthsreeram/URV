@@ -1,5 +1,8 @@
 {
     "UserId": "String",
+    "Communication Method":{
+        "Telegram ID": "00000000"
+    },
     "Clients": {
         "Client Title": {
             "Description": {},
