@@ -3,7 +3,7 @@ import time
 from bs4 import BeautifulSoup
 import requests
 from pymongo import MongoClient
-global scraper, uri
+global scraper, client
 
 uri = "mongodb+srv://cluster0.cvl9b.mongodb.net/myFirstDatabase?authSource=%24external&authMechanism=MONGODB-X509&retryWrites=true&w=majority"
 client = MongoClient(uri,
@@ -52,6 +52,7 @@ def NewListings(listings, known_ids):
 
 
 def ExtractAttribute(url):
+    global client
     soup = BeautifulSoup(scraper.get(url).text, 'html.parser')
     title = str(soup.find_all('h1', attrs={'class': 'h2 text-transform-none'})[0].string)
     price = soup.find_all('span',attrs={'class': 'element-label price'})[0]['content']
@@ -96,4 +97,6 @@ def ExtractAttribute(url):
         right = (lambda : float(time.strftime("%Y"))<=float(top))()
     listing_to_transmit['New Project'] = right
     listing_to_transmit['Postal Code'] = postal_code
+    db = client['Samples']
+    collection = client['guru']
     
