@@ -9,3 +9,4 @@ requests==2.27.1
 requests-toolbelt==0.9.1
 soupsieve==2.3.1
 urllib3==1.26.8
+pymongo==4.0.1
