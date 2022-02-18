@@ -5,5 +5,5 @@ client = MongoClient(uri,
                      tlsCertificateKeyFile='name.pem')
 db = client['Samples']
 collection = db['Customer']
-for i in collection.find({}):
+for i in collection.find({"$and": [{"Clients.Combination.Price.Minimum": { "$not": { "$gt": 710000 } }}, {"Clients.Combination.Price.Maximum": { "$not": { "$lt": 710000 } }}]}):
     print(i)
