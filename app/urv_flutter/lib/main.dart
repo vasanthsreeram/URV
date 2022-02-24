@@ -13,16 +13,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        body: ListView.builder(
-          itemBuilder: (_,index) {
-            return Container(
-              color: randomColor(),
-              width: 500,
-              height: 500,
-            );
-          },
         ),
-      ),
       
     );
   }
